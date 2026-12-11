@@ -491,7 +491,7 @@ export const nowBuilding = {
   updated: 'October 2026',
   items: [
     {
-      title: 'This world',
+      title: 'This City',
       icon: '🧱',
       detail:
         'A 3D portfolio built with React, TypeScript and Three.js (React Three Fiber). New buildings go up all the time.',
