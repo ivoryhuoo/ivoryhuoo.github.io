@@ -20,8 +20,8 @@ function Sprite({ species, mood, height, alt = '' }: { species: Species; mood: M
 }
 
 /** A title in capitals, with any emphasised part (the "AI" in waste awAI) highlighted. */
-function GameTitle({ game }: { game: ArcadeGame }) {
-  const [main, em] = splitTitle(game.name, game.emphasis);
+function GameTitle({ game, opened = false }: { game: ArcadeGame; opened?: boolean }) {
+  const [main, em] = splitTitle(game.name, game.emphasis, opened && game.keepCase);
   return (
     <>
       {main}
@@ -109,16 +109,26 @@ function AftermathScreen() {
 function GameScreen({ game, onExit }: { game: ArcadeGame; onExit: () => void }) {
   const exit = useRef<HTMLButtonElement>(null);
   useEffect(() => exit.current?.focus(), []);
+  const links = game.links && (
+    <p className={`game-links${game.linksFirst ? ' game-links-top' : ''}`}>
+      {game.links.map((l) => (
+        <a key={l.href} className={l.primary ? 'btn' : 'btn btn-small'} href={l.href} target="_blank" rel="noopener">
+          {l.label} ↗
+        </a>
+      ))}
+    </p>
+  );
   return (
     <div className="game-screen" style={{ ['--cab' as string]: game.colors.text }}>
       <button ref={exit} className="exit" onClick={onExit}>
         ← EXIT
       </button>
       <h3 className="px-title" aria-label={game.name}>
-        <GameTitle game={game} />
+        <GameTitle game={game} opened />
       </h3>
       {game.badge && <p className="game-badge">{game.badge}</p>}
       <p className="game-tagline">{game.tagline}</p>
+      {game.linksFirst && links}
       <p className="body">{game.blurb}</p>
       {game.features && (
         <ul className="features">
@@ -130,16 +140,14 @@ function GameScreen({ game, onExit }: { game: ArcadeGame; onExit: () => void }) 
       {game.stack.length > 0 && <Tags items={game.stack} />}
       {game.note && <p className="game-note">✏️ {game.note}</p>}
       {game.id === 'aftermath' && <AftermathScreen />}
-      {game.gallery && <Gallery key={game.id} shots={game.gallery} />}
-      {game.links && (
-        <p className="game-links">
-          {game.links.map((l) => (
-            <a key={l.href} className={l.primary ? 'btn' : 'btn btn-small'} href={l.href} target="_blank" rel="noopener">
-              {l.label} ↗
-            </a>
-          ))}
-        </p>
+      {game.video && (
+        <figure className="game-video">
+          <figcaption>{game.video.caption}</figcaption>
+          <video key={game.id} src={asset(`arcade/${game.video.file}`)} controls playsInline preload="metadata" />
+        </figure>
       )}
+      {game.gallery && <Gallery key={game.id} shots={game.gallery} />}
+      {!game.linksFirst && links}
     </div>
   );
 }

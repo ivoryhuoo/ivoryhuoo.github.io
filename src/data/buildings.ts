@@ -113,7 +113,7 @@ export const BUILDINGS: Building[] = [
     icon: '💡',
     summary: 'Case studies: the problem, the fix, the result.',
     inside:
-      'Case studies laid out like design frames, from Toronto-Dominion Bank and Western Tech for Social Impact: the gap, my approach, what shipped and what changed.',
+      'Case studies laid out like design frames, from Toronto-Dominion Bank, Western Tech for Social Impact and my own app, dibs: the gap, my approach, what shipped and what changed.',
     prompt: 'Enter the Product Studio',
     status: 'open',
     origin: { x: 46, z: -31 },
@@ -121,7 +121,7 @@ export const BUILDINGS: Building[] = [
     entrance: { x: 0, z: 0.4 },
     footprint: { minX: -8, minZ: -12, maxX: 8, maxZ: -1 },
     stop: 'PSs',
-    keywords: ['product', 'product management', 'PM', 'case studies', 'VOLT', 'people directory', 'SSO', 'requirements', 'stakeholders', 'GO Hockey', 'non-profit'],
+    keywords: ['product', 'product management', 'PM', 'case studies', 'VOLT', 'people directory', 'SSO', 'requirements', 'stakeholders', 'GO Hockey', 'non-profit', 'dibs', 'wishlist'],
   },
   {
     id: 'arcade',
@@ -130,7 +130,7 @@ export const BUILDINGS: Building[] = [
     icon: '🕹️',
     summary: 'Side projects you can play.',
     inside:
-      'My side projects as arcade cabinets: Aftermath Creatures, Uplift, waste awAI and Pitch Perfect.',
+      'My side projects as arcade cabinets: Aftermath Creatures, Uplift, waste awAI, Pitch Perfect and dibs.',
     prompt: 'Enter the Arcade',
     status: 'open',
     origin: { x: 32, z: 16 },
@@ -138,7 +138,7 @@ export const BUILDINGS: Building[] = [
     entrance: { x: 0, z: 0.4 },
     footprint: { minX: -8, minZ: -12, maxX: 8, maxZ: -1 },
     stop: 'ARs',
-    keywords: ['projects', 'side projects', 'games', 'Aftermath Creatures', 'Uplift', 'java', 'react native', 'rust', 'design', 'figma', 'play', 'waste awAI', 'Pitch Perfect', 'recipes', 'presentation'],
+    keywords: ['projects', 'side projects', 'games', 'Aftermath Creatures', 'Uplift', 'java', 'react native', 'rust', 'design', 'figma', 'play', 'waste awAI', 'Pitch Perfect', 'recipes', 'presentation', 'dibs', 'wishlist', 'gifts', 'Secret Santa', 'Next.js', 'Supabase'],
   },
   {
     id: 'campus',

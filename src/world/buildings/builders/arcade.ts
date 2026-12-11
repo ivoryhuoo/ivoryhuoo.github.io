@@ -44,11 +44,13 @@ export function buildArcade(): BrickSet {
   const glass = { studs: false, cast: false, finish: 'glass' as const };
   s.brick(2, 0.16, 3.6, P.glass, -1, PLATE_H, -2.58, glass);
 
-  // One cabinet per side project: Aftermath Creatures, Uplift, waste awAI, Pitch Perfect
+  // One cabinet per side project: Aftermath Creatures, Uplift, waste awAI, Pitch Perfect,
+  // and dibs at the back, framed by the door.
   cabinet(s, -5.5, -8, '#2F7D32', P.ledGreen);
   cabinet(s, -3.5, -8, '#B9A8F5', '#FF9EC6');
   cabinet(s, 2.1, -8, '#2E6FC2', '#A9D8F5');
   cabinet(s, 4.1, -8, '#E8873A', '#FFE58A');
+  cabinet(s, -0.7, -9, '#E8505B', '#FFD76A');
 
   // Roof and marquee with neon trim
   s.brick(16, 10, PLATE_H, P.arcadePurple, -8, PLATE_H + 4 * BRICK_H, -11);

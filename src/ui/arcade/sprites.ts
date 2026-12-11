@@ -24,7 +24,8 @@ export const ITEMS: Array<{ file: string; name: string }> = [
 export const spriteScale = (species: Species): number => (species === 'Robot' ? 316 / 284 : 1);
 
 /** "waste awAI" → ["WASTE AW", "AI"], so the emphasised part can be styled. */
-export function splitTitle(name: string, emphasis?: string): [string, string] {
+export function splitTitle(name: string, emphasis?: string, keepCase = false): [string, string] {
+  if (keepCase) return [name, ''];
   const upper = name.toUpperCase();
   if (!emphasis || !upper.endsWith(emphasis.toUpperCase())) return [upper, ''];
   return [upper.slice(0, upper.length - emphasis.length), emphasis.toUpperCase()];

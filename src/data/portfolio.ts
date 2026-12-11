@@ -88,7 +88,7 @@ export const roles: Role[] = [
 export const skills: Array<{ group: string; items: string[] }> = [
   {
     group: 'Technical',
-    items: ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'C/C++', 'HTML/CSS', 'React', 'Node.js', 'PySpark', 'Databricks', 'Docker', 'GitHub Actions', 'OpenAI API'],
+    items: ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'C/C++', 'HTML/CSS', 'React', 'Node.js', 'PySpark', 'Databricks', 'Docker', 'GitHub Actions', 'OpenAI API', 'Next.js', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'pgTAP', 'Vercel'],
   },
   {
     group: 'Product and data',
@@ -174,6 +174,22 @@ export const caseStudies: CaseStudy[] = [
       'The team relies on it to understand vendor relationships and prep for conferences and events. Vendor knowledge that lived in scattered places is now shared in one view.',
   },
   {
+    name: 'dibs',
+    short: 'dibs',
+    icon: '🎁',
+    headline: '10+ active users · $1,000s in gifts',
+    context: 'Personal project, designer and full-stack developer, 2026',
+    problem:
+      "Our wishlists aren't written down, so we buy things we don't really want, and friends guess at gifts, sometimes buying the same one.",
+    approach:
+      'Let friends see your list without spoiling the surprise: dibs stay secret in the database itself, backed by 289 automated tests.',
+    shipped: 'A wishlist app with tier lists, secret dibs, Secret Santa and birthday reminders.',
+    result:
+      '10+ family and friends have coordinated thousands of dollars in gifts with no doubles, including our Secret Santa. Holiday shopping was done early.',
+    lesson:
+      "Design for real users, not my assumptions. I'd hidden dibs from owners completely, but my family wanted to peek, so it became an opt-in setting: the surprise stays by default.",
+  },
+  {
     name: 'SSO (Single Sign-On) Rollout',
     short: 'SSO Rollout',
     icon: '🔐',
@@ -205,8 +221,10 @@ export const caseStudies: CaseStudy[] = [
 // -------------------------------------------------------------------- arcade
 
 export interface ArcadeGame {
-  id: 'aftermath' | 'uplift' | 'waste-awai' | 'pitch-perfect';
+  id: 'aftermath' | 'uplift' | 'waste-awai' | 'pitch-perfect' | 'dibs';
   name: string;
+  /** Show the name as written (not in capitals) once the game is opened. The marquee stays in capitals. */
+  keepCase?: boolean;
   /** Part of the name to highlight when it's shown in capitals, e.g. the "AI" in waste awAI. */
   emphasis?: string;
   tagline: string;
@@ -217,10 +235,14 @@ export interface ArcadeGame {
   colors: { body: string; marquee: string; text: string };
   /** What the cabinet's little screen shows: an image file in /public/arcade, or emoji. */
   preview: { image?: string; emoji?: string };
+  /** A video in /public/arcade, played in the game's screen. */
+  video?: { file: string; caption: string };
   /** Screenshots in /public/arcade (file names include the extension). */
   gallery?: Array<{ file: string; alt: string; caption: string }>;
   /** The first link marked primary gets the pink button. */
   links?: Array<{ label: string; href: string; primary?: boolean }>;
+  /** Show the links under the tagline instead of at the bottom of the screen. */
+  linksFirst?: boolean;
   /** A personal note shown in the game's screen. */
   note?: string;
   /** Shown as a small badge above the tagline, e.g. "Hackathon project". */
@@ -228,6 +250,55 @@ export interface ArcadeGame {
 }
 
 export const arcadeGames: ArcadeGame[] = [
+  {
+    id: 'dibs',
+    badge: '🎁 Personal project',
+    name: 'dibs',
+    keepCase: true,
+    tagline: 'Make your list. Call your dibs.',
+    blurb:
+      "We spend money all the time on things we don't really want, when there's something we'd love more. dibs is a wishlist app for you and your friends: rank what you want, browse friends' lists for gift ideas, and call dibs so nobody buys the same thing.",
+    features: [
+      'Tier-list wishlists: rank items S/A/B/C, and paste a shop link to fill in the name, photo and price.',
+      'Secret dibs: call dibs anonymously and chat with other gifters. Owners never see it, enforced in the database with Postgres row-level security.',
+      'Events and Secret Santa: invite friends with a link, add a custom cover, draw names and hold a reveal day.',
+      "Birthday reminders with gift ideas, a budget slider, prices in each friend's currency, and push notifications.",
+    ],
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind CSS', 'Vercel'],
+    colors: { body: '#E8505B', marquee: '#4A1418', text: '#FFD76A' },
+    preview: { image: 'dibsy-logo.svg' },
+    video: { file: 'dibs-explainer-with-sound.mp4', caption: 'Want the full tour? Watch this quick explainer I made (56 seconds, sound on).' },
+    links: [{ label: 'Try dibs', href: 'https://dibs-ivory.vercel.app/', primary: true }],
+    linksFirst: true,
+    note: "I made dibs so I'd stop spending on things I only kind of wanted, and save up for the ones I really do.",
+  },
+  {
+    id: 'pitch-perfect',
+    badge: '🏆 Hackathon project',
+    name: 'Pitch Perfect',
+    tagline: 'Duck, duck… boost! Your presentation confidence starts here.',
+    blurb:
+      'An AI presentation coach my team of four built in under 36 hours at a hackathon. It listens as you practise and gives gentle, real-time feedback, so people with presentation anxiety can build confidence at their own pace.',
+    features: [
+      'Real-time coaching on tone, pacing, clarity, filler words, pauses and eye contact.',
+      'Supportive feedback under ten words, generated with the Gemini API.',
+      'Downloadable summary PDFs and a history of past sessions to track progress.',
+    ],
+    stack: ['React', 'Vite', 'Node.js', 'Express', 'MongoDB', 'Gemini API', 'face-api.js', 'PDFKit'],
+    colors: { body: '#E8873A', marquee: '#4A2410', text: '#FFE58A' },
+    preview: { image: 'pitch-home.jpg' },
+    gallery: [
+      {
+        file: 'pitch-home.jpg',
+        alt: 'Pitch Perfect landing page: a pond scene with lily-pad Login and Sign up buttons and a goose in a purple bucket hat',
+        caption: 'This is the landing page. Watch the full demo video on Devpost to see the coaching in action!',
+      },
+    ],
+    links: [
+      { label: 'Watch the demo video on Devpost', href: 'https://devpost.com/software/pitch-perfect-x5nz1c', primary: true },
+      { label: 'View the code on GitHub', href: 'https://github.com/ivoryhuoo/PitchPerfect' },
+    ],
+  },
   {
     id: 'aftermath',
     name: 'Aftermath Creatures',
@@ -290,33 +361,6 @@ export const arcadeGames: ArcadeGame[] = [
     links: [
       { label: 'Watch the demo on DoraHacks', href: 'https://dorahacks.io/build/21427', primary: true },
       { label: 'View the code on GitHub', href: 'https://github.com/ivoryhuoo/Digital-Fridge' },
-    ],
-  },
-  {
-    id: 'pitch-perfect',
-    badge: '🏆 Hackathon project',
-    name: 'Pitch Perfect',
-    tagline: 'Duck, duck… boost! Your presentation confidence starts here.',
-    blurb:
-      'An AI presentation coach my team of four built in under 36 hours at a hackathon. It listens as you practise and gives gentle, real-time feedback, so people with presentation anxiety can build confidence at their own pace.',
-    features: [
-      'Real-time coaching on tone, pacing, clarity, filler words, pauses and eye contact.',
-      'Supportive feedback under ten words, generated with the Gemini API.',
-      'Downloadable summary PDFs and a history of past sessions to track progress.',
-    ],
-    stack: ['React', 'Vite', 'Node.js', 'Express', 'MongoDB', 'Gemini API', 'face-api.js', 'PDFKit'],
-    colors: { body: '#E8873A', marquee: '#4A2410', text: '#FFE58A' },
-    preview: { image: 'pitch-home.jpg' },
-    gallery: [
-      {
-        file: 'pitch-home.jpg',
-        alt: 'Pitch Perfect landing page: a pond scene with lily-pad Login and Sign up buttons and a goose in a purple bucket hat',
-        caption: 'This is the landing page. Watch the full demo video on Devpost to see the coaching in action!',
-      },
-    ],
-    links: [
-      { label: 'Watch the demo video on Devpost', href: 'https://devpost.com/software/pitch-perfect-x5nz1c', primary: true },
-      { label: 'View the code on GitHub', href: 'https://github.com/ivoryhuoo/PitchPerfect' },
     ],
   },
 ];
